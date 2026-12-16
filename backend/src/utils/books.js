@@ -1,7 +1,7 @@
 // The price after the discount is taken off.
 // Example: RM 100 with 20% off is RM 80.
 export function calculateSalePrice(price, discountPercent) {
-  return Number(((price * discountPercent) / 100).toFixed(2));
+  return Number((price - (price * discountPercent) / 100).toFixed(2));
 }
 
 // Returns an error message, or null when the book is valid.

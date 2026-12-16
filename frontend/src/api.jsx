@@ -1,7 +1,7 @@
 const BASE_URL = 'http://localhost:3000';
 
 export async function fetchBooks() {
-  const res = await fetch(`${BASE_URL}/api/books`);
+  const res = await fetch(`${BASE_URL}/api/book`);
   if (!res.ok) {
     throw new Error(`Could not load books (${res.status})`);
   }
@@ -22,11 +22,11 @@ export async function login(username, password) {
 }
 
 export async function postBook(token, book) {
-  const res = await fetch(`${BASE_URL}/api/books`, {
+  const res = await fetch(`${BASE_URL}/api/book`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
+      Authorisation: `Bearer ${token}`,
     },
     body: JSON.stringify(book),
   });

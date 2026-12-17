@@ -22,7 +22,7 @@ export async function login(username, password) {
 }
 
 export async function postBook(token, book) {
-  const res = await fetch(`${BASE_URL}/api/book`, {
+  const res = await fetch(`${BASE_URL}/api/books`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

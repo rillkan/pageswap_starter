@@ -1,11 +1,11 @@
-import express from 'express';
-import cors from 'cors';
-import { users, books } from './data.js';
+import express from "express";
+import cors from "cors";
+import { users, books } from "./data.js";
 import {
   calculateSalePrice,
   validateBook,
   sortNewestFirst,
-} from './utils/books.js';
+} from "./utils/books.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,37 +24,37 @@ function withSalePrice(book) {
 function requireLogin(req, res, next) {
   const header = req.headers.authorization;
   if (!header) {
-    return res.status(401).json({ error: 'Missing Authorization header' });
+    return res.status(401).json({ error: "Missing Authorization header" });
   }
-  const token = header.replace('Bearer ', '');
-  const username = token.replace('pageswap-token-', '');
+  const token = header.replace("Bearer ", "");
+  const username = token.replace("pageswap-token-", "");
   if (!users.some((u) => u.username === username)) {
-    return res.status(401).json({ error: 'Invalid token' });
+    return res.status(401).json({ error: "Invalid token" });
   }
   req.username = username;
   next();
 }
 
-app.get('/api/health', (req, res) => {
+app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
 
-app.post('/api/login', (req, res) => {
+app.post("/api/login", (req, res) => {
   const { username, password } = req.body;
   const user = users.find(
-    (u) => u.username === username && u.password === password
+    (u) => u.username === username && u.password === password,
   );
   if (!user) {
-    return res.status(401).json({ error: 'Wrong username or password' });
+    return res.status(401).json({ error: "Wrong username or password" });
   }
   res.json({ token: `pageswap-token-${user.username}`, username });
 });
 
-app.get('/api/books', (req, res) => {
+app.get("/api/books", (req, res) => {
   res.json(sortNewestFirst(books).map(withSalePrice));
 });
 
-app.post('/api/books', requireLogin, (req, res) => {
+app.post("/api/books", requireLogin, (req, res) => {
   const problem = validateBook(req.body);
   if (problem) {
     return res.status(400).json({ error: problem });
